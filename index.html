@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdulaziz &amp; Fatima | Wedding Invitation</title>
+  <meta
+    name="description"
+    content="You are warmly invited to celebrate the union of Abdulaziz and Fatima."
+  />
+
+  <!-- Fonts: Editorial Serif, Clean Sans, and Arabic Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="is-locked">
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" aria-live="polite">
+    <div class="preloader__monogram">A &amp; F</div>
+    <div class="preloader__bar">
+      <div class="preloader__progress"></div>
+    </div>
+    <p class="preloader__label">Preparing your invitation</p>
+  </div>
+
+  <!-- Section 1: Interactive Muted Envelope Gate -->
+  <section
+    class="envelope-gate"
+    id="envelopeGate"
+    aria-label="Wedding invitation envelope"
+  >
+    <video
+      class="envelope-gate__video"
+      id="envelopeVideo"
+      src="assets/openingenvelope.mp4"
+      muted
+      playsinline
+      preload="auto"
+    ></video>
+
+    <div class="envelope-gate__vignette" aria-hidden="true"></div>
+
+    <button
+      type="button"
+      class="wax-seal-btn"
+      id="waxSealBtn"
+      aria-label="Touch the wax seal to open the wedding invitation"
+    >
+      <span class="wax-seal-btn__ring" aria-hidden="true"></span>
+      <span class="wax-seal-btn__ring wax-seal-btn__ring--outer" aria-hidden="true"></span>
+    </button>
+
+    <div class="envelope-gate__prompt">
+      <p class="envelope-gate__eyebrow">An invitation for you</p>
+      <p class="envelope-gate__hint">Touch the wax seal to open</p>
+    </div>
+  </section>
+
+  <!-- Realistic Light Bloom Transition -->
+  <div class="light-bloom" id="lightBloom" aria-hidden="true"></div>
+
+  <!-- Main Website Content -->
+  <main class="site-main" id="siteMain">
+    <!-- Section 2: Hero Reveal (Swans on the Pond) -->
+    <section class="hero-preview" id="heroSection" aria-label="Couple reveal">
+      <video
+        class="hero-preview__video"
+        id="revealVideo"
+        src="assets/reveal.mp4"
+        muted
+        loop
+        playsinline
+        preload="auto"
+      ></video>
+      <div class="hero-preview__scrim" aria-hidden="true"></div>
+      <p class="hero-preview__scroll">Scroll to continue</p>
+    </section>
+
+    <!-- Section 2B: Poetic Opening & Tagline -->
+    <section class="section section--ivory intro-section reveal-on-scroll" aria-label="Introduction">
+      <div class="section__inner">
+        <p class="section__eyebrow">Our Forever Begins</p>
+        <h2 class="section__title">Counting down to this lovely journey</h2>
+        <div class="ornament" aria-hidden="true">
+          <span class="ornament__line"></span>
+          <span class="ornament__diamond"></span>
+          <span class="ornament__line"></span>
+        </div>
+        <p class="intro-section__text">
+          With hearts full of gratitude to Allah, we welcome you to witness and
+          celebrate the beginning of our lifelong promise together.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 3: Live Countdown -->
+    <section class="section section--emerald countdown-section reveal-on-scroll" aria-label="Wedding countdown">
+      <div class="section__inner">
+        <p class="section__eyebrow section__eyebrow--light">Save The Date</p>
+        <h2 class="section__title section__title--light">Until We Say Qubool</h2>
+        <p class="countdown-section__date">Friday, 25th December 2026 at 1:30 PM</p>
+
+        <div class="countdown-grid" id="countdownGrid" role="timer" aria-live="polite">
+          <div class="countdown-card">
+            <span class="countdown-card__value" id="cdDays">00</span>
+            <span class="countdown-card__label">Days</span>
+          </div>
+          <div class="countdown-card">
+            <span class="countdown-card__value" id="cdHours">00</span>
+            <span class="countdown-card__label">Hours</span>
+          </div>
+          <div class="countdown-card">
+            <span class="countdown-card__value" id="cdMinutes">00</span>
+            <span class="countdown-card__label">Minutes</span>
+          </div>
+          <div class="countdown-card">
+            <span class="countdown-card__value" id="cdSeconds">00</span>
+            <span class="countdown-card__label">Seconds</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: The Invitation Card & Du'a -->
+    <section class="section section--ivory invitation-section reveal-on-scroll" aria-label="Wedding invitation card">
+      <div class="section__inner">
+        <p class="section__eyebrow">You Are Cordially Invited</p>
+
+        <div class="media-frame">
+          <video
+            class="media-frame__video js-lazy-video"
+            src="assets/inviatatoncard.mp4"
+            muted
+            loop
+            playsinline
+            preload="metadata"
+          ></video>
+        </div>
+
+        <div class="dua-card">
+          <p class="dua-card__arabic" dir="rtl" lang="ar">
+            بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
+          </p>
+          <p class="dua-card__translation">
+            "May Allah bless you both, shower His blessings upon you, and unite you
+            together in goodness and khair."
+          </p>
+          <p class="dua-card__wish">
+            We pray that your union is filled with peace, barakah, and a lifetime of
+            mercy and companionship.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Animated Save-the-Date Calendar -->
+    <section class="section section--warm calendar-section reveal-on-scroll" aria-label="Wedding date calendar">
+      <div class="section__inner">
+        <p class="section__eyebrow">Mark Your Calendar</p>
+        <h2 class="section__title">Save the Date</h2>
+
+        <div class="calendar-card">
+          <div class="calendar-card__header">
+            <span class="calendar-card__month">December</span>
+            <span class="calendar-card__year">2026</span>
+          </div>
+
+          <div class="calendar-weekdays" aria-hidden="true">
+            <span>Sun</span>
+            <span>Mon</span>
+            <span>Tue</span>
+            <span>Wed</span>
+            <span>Thu</span>
+            <span>Fri</span>
+            <span>Sat</span>
+          </div>
+
+          <div class="calendar-grid">
+            <span class="calendar-day calendar-day--empty" aria-hidden="true"></span>
+            <span class="calendar-day calendar-day--empty" aria-hidden="true"></span>
+            <span class="calendar-day">1</span>
+            <span class="calendar-day">2</span>
+            <span class="calendar-day">3</span>
+            <span class="calendar-day">4</span>
+            <span class="calendar-day">5</span>
+
+            <span class="calendar-day">6</span>
+            <span class="calendar-day">7</span>
+            <span class="calendar-day">8</span>
+            <span class="calendar-day">9</span>
+            <span class="calendar-day">10</span>
+            <span class="calendar-day">11</span>
+            <span class="calendar-day">12</span>
+
+            <span class="calendar-day">13</span>
+            <span class="calendar-day">14</span>
+            <span class="calendar-day">15</span>
+            <span class="calendar-day">16</span>
+            <span class="calendar-day">17</span>
+            <span class="calendar-day">18</span>
+            <span class="calendar-day">19</span>
+
+            <span class="calendar-day">20</span>
+            <span class="calendar-day">21</span>
+            <span class="calendar-day">22</span>
+            <span class="calendar-day">23</span>
+            <span class="calendar-day">24</span>
+            <span class="calendar-day calendar-day--marked" aria-label="25th December 2026, Wedding Fatiha">
+              <span class="calendar-day__num">25</span>
+              <svg class="calendar-day__ring" viewBox="0 0 44 44" aria-hidden="true">
+                <path
+                  d="M22 38 C10 30, 5 22, 6 15 C7 9, 13 6, 18 9 C20 10.2, 21.3 12, 22 13.5 C22.7 12, 24 10.2, 26 9 C31 6, 37 9, 38 15 C39 22, 34 30, 22 38 Z"
+                />
+              </svg>
+            </span>
+            <span class="calendar-day">26</span>
+
+            <span class="calendar-day">27</span>
+            <span class="calendar-day">28</span>
+            <span class="calendar-day">29</span>
+            <span class="calendar-day">30</span>
+            <span class="calendar-day">31</span>
+          </div>
+
+          <p class="calendar-card__caption">Friday, 25th December 2026 &bull; Wedding Fatiha</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: The Story Begins -->
+    <section class="section section--ivory story-section reveal-on-scroll" aria-label="Our story">
+      <div class="section__inner">
+        <p class="section__eyebrow">Our Journey</p>
+        <h2 class="section__title">The Story Begins</h2>
+        <div class="ornament" aria-hidden="true">
+          <span class="ornament__line"></span>
+          <span class="ornament__diamond"></span>
+          <span class="ornament__line"></span>
+        </div>
+        <p class="story-section__text">
+          Two paths guided by grace have met at the perfect time. As this new
+          chapter begins, may Allah fill your home with tranquility, endless joy,
+          and a love that grows stronger every day.
+        </p>
+
+        <div class="media-frame">
+          <video
+            class="media-frame__video js-lazy-video"
+            src="assets/growth.mp4"
+            muted
+            loop
+            playsinline
+            preload="metadata"
+          ></video>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Wedding Events Schedule -->
+    <section class="section section--emerald events-section reveal-on-scroll" aria-label="Wedding events schedule">
+      <div class="section__inner">
+        <p class="section__eyebrow section__eyebrow--light">Join Our Celebration</p>
+        <h2 class="section__title section__title--light">Wedding Events</h2>
+        <div class="ornament" aria-hidden="true">
+          <span class="ornament__line"></span>
+          <span class="ornament__diamond"></span>
+          <span class="ornament__line"></span>
+        </div>
+
+        <div class="events-list">
+          <!-- Event 1: Wedding Fatiha -->
+          <article class="event-card">
+            <div class="event-card__media">
+              <img
+                src="assets/weddingfatiha.jpeg"
+                alt="Masjid Bilal Bin Rabah for the Wedding Fatiha"
+                loading="lazy"
+                class="event-card__img"
+              />
+            </div>
+            <div class="event-card__body">
+              <span class="event-card__tag">Day One</span>
+              <h3 class="event-card__title">Wedding Fatiha</h3>
+              <ul class="event-card__meta">
+                <li><strong>Date:</strong> Friday, 25th December 2026</li>
+                <li><strong>Time:</strong> 1:30 PM</li>
+                <li><strong>Venue:</strong> Masjid Bilal Bin Rabah</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Event 2: Walima -->
+          <article class="event-card">
+            <div class="event-card__media">
+              <img
+                src="assets/walima.jpeg"
+                alt="Paramount Hotel for the Walima celebration"
+                loading="lazy"
+                class="event-card__img"
+              />
+            </div>
+            <div class="event-card__body">
+              <span class="event-card__tag">Day Two</span>
+              <h3 class="event-card__title">Walima</h3>
+              <ul class="event-card__meta">
+                <li><strong>Date:</strong> Saturday, 26th December 2026</li>
+                <li><strong>Time:</strong> 4:00 PM</li>
+                <li><strong>Venue:</strong> Paramount Hotel</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: Surah Ar-Rum (30:21) -->
+    <section class="section section--warm quran-section reveal-on-scroll" aria-label="Quranic verse on love and mercy">
+      <div class="section__inner">
+        <p class="section__eyebrow">Words of Reflection</p>
+        <h2 class="section__title">Love &amp; Mercy</h2>
+        <div class="ornament" aria-hidden="true">
+          <span class="ornament__line"></span>
+          <span class="ornament__diamond"></span>
+          <span class="ornament__line"></span>
+        </div>
+
+        <blockquote class="quran-card">
+          <p class="quran-card__arabic" dir="rtl" lang="ar">
+            وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ
+          </p>
+          <p class="quran-card__translation">
+            "And of His signs is that He created for you from yourselves mates that
+            you may find tranquility in them; and He placed between you affection
+            and mercy. Indeed in that are signs for a people who give thought."
+          </p>
+          <footer class="quran-card__ref">Surah Ar-Rum, 30:21</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- Section 9: Goodwill Messages & Wishes -->
+    <section class="section section--ivory wishes-section reveal-on-scroll" aria-label="Goodwill messages">
+      <div class="section__inner">
+        <p class="section__eyebrow">Leave a Blessing</p>
+        <h2 class="section__title">Goodwill Messages</h2>
+        <p class="wishes-section__subtitle">
+          Share your prayers and warm wishes for Abdulaziz &amp; Fatima
+        </p>
+
+        <form class="wishes-form" id="wishesForm" novalidate>
+          <div class="wishes-form__field">
+            <label for="wishName" class="wishes-form__label">Your Name</label>
+            <input
+              type="text"
+              id="wishName"
+              name="name"
+              class="wishes-form__input"
+              placeholder="e.g. Amina Bello"
+              maxlength="60"
+              required
+            />
+          </div>
+
+          <div class="wishes-form__field">
+            <label for="wishMessage" class="wishes-form__label">Your Goodwill Message</label>
+            <textarea
+              id="wishMessage"
+              name="message"
+              class="wishes-form__textarea"
+              placeholder="Write a prayer or warm wish for the couple..."
+              rows="3"
+              maxlength="400"
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="wishes-form__submit" id="wishSubmitBtn">
+            Send Wish
+          </button>
+          <p class="wishes-form__feedback" id="wishFeedback" aria-live="polite"></p>
+        </form>
+
+        <div class="wishes-header">
+          <span class="wishes-header__label">Wishes Received</span>
+          <span class="wishes-header__count" id="wishesCount">0</span>
+        </div>
+
+        <div class="wishes-list" id="wishesList" aria-live="polite">
+          <p class="wishes-empty" id="wishesEmpty">
+            Be the first to leave a goodwill message for the couple.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <p class="site-footer__names">Abdulaziz &amp; Fatima</p>
+      <p class="site-footer__meta">December 2026</p>
+    </footer>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

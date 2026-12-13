@@ -1,0 +1,9 @@
+{
+  "name": "abdulaziz-fatima-wedding",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Abdulaziz and Fatima one-page wedding website",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
