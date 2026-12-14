@@ -38,7 +38,7 @@
     <video
       class="envelope-gate__video"
       id="envelopeVideo"
-      src="assets/openingenvelope.mp4"
+      src="assets/openingenvelope.mp4#t=0.001"
       muted
       playsinline
       preload="auto"
@@ -72,11 +72,11 @@
       <video
         class="hero-preview__video"
         id="revealVideo"
-        src="assets/reveal.mp4"
+        src="assets/reveal.mp4#t=0.001"
         muted
         loop
         playsinline
-        preload="auto"
+        preload="none"
       ></video>
       <div class="hero-preview__scrim" aria-hidden="true"></div>
       <p class="hero-preview__scroll">Scroll to continue</p>
@@ -135,11 +135,11 @@
         <div class="media-frame">
           <video
             class="media-frame__video js-lazy-video"
-            src="assets/inviatatoncard.mp4"
+            src="assets/inviatatoncard.mp4#t=0.001"
             muted
             loop
             playsinline
-            preload="metadata"
+            preload="none"
           ></video>
         </div>
 
@@ -252,11 +252,11 @@
         <div class="media-frame">
           <video
             class="media-frame__video js-lazy-video"
-            src="assets/growth.mp4"
+            src="assets/growth.mp4#t=0.001"
             muted
             loop
             playsinline
-            preload="metadata"
+            preload="none"
           ></video>
         </div>
       </div>
@@ -281,6 +281,7 @@
                 src="assets/weddingfatiha.jpeg"
                 alt="Masjid Bilal Bin Rabah for the Wedding Fatiha"
                 loading="lazy"
+                decoding="async"
                 class="event-card__img"
               />
             </div>
@@ -302,6 +303,7 @@
                 src="assets/walima.jpeg"
                 alt="Paramount Event Center for the Walima celebration"
                 loading="lazy"
+                decoding="async"
                 class="event-card__img"
               />
             </div>

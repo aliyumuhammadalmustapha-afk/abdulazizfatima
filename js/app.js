@@ -16,9 +16,28 @@
 
   let hasOpened = false;
   let bloomTriggered = false;
+  let revealPreloaded = false;
+
+  const isDataSaver = Boolean(
+    navigator.connection &&
+      (navigator.connection.saveData ||
+        navigator.connection.effectiveType === '2g' ||
+        navigator.connection.effectiveType === 'slow-2g')
+  );
 
   /**
-   * Hide the preloader once the envelope video can play, or after a safety timeout.
+   * Preload the hero reveal video only after the envelope has loaded or opened,
+   * so it does not compete with the envelope video on slow connections.
+   */
+  function preloadRevealVideo() {
+    if (!revealVideo || revealPreloaded) return;
+    revealPreloaded = true;
+    revealVideo.preload = isDataSaver ? 'metadata' : 'auto';
+    revealVideo.load();
+  }
+
+  /**
+   * Hide the preloader once the envelope video has its first frame, or after a safety timeout.
    */
   function initPreloader() {
     if (!preloader) return;
@@ -27,19 +46,25 @@
       preloader.classList.add('is-hidden');
     };
 
-    if (envelopeVideo && envelopeVideo.readyState >= 3) {
-      setTimeout(hidePreloader, 350);
+    if (envelopeVideo && envelopeVideo.readyState >= 2) {
+      setTimeout(hidePreloader, 250);
+      if (!isDataSaver) {
+        preloadRevealVideo();
+      }
       return;
     }
 
     if (envelopeVideo) {
-      envelopeVideo.addEventListener('canplay', () => setTimeout(hidePreloader, 350), {
+      envelopeVideo.addEventListener('loadeddata', () => setTimeout(hidePreloader, 250), {
         once: true,
       });
+      if (!isDataSaver) {
+        envelopeVideo.addEventListener('canplaythrough', preloadRevealVideo, { once: true });
+      }
     }
 
     // Safety fallback so visitors are never blocked on slow networks
-    setTimeout(hidePreloader, 2800);
+    setTimeout(hidePreloader, 1800);
   }
 
   /**
@@ -80,6 +105,7 @@
     hasOpened = true;
 
     envelopeGate.classList.add('is-opening');
+    preloadRevealVideo();
 
     if (!envelopeVideo) {
       triggerLightReveal();
@@ -89,18 +115,29 @@
     envelopeVideo.muted = true;
     envelopeVideo.currentTime = 0;
 
+    // Ensure slow connections never hang indefinitely on the envelope video
+    const openSafetyTimer = setTimeout(triggerLightReveal, 4500);
+
     const onTimeUpdate = () => {
       if (
         envelopeVideo.duration &&
         envelopeVideo.currentTime / envelopeVideo.duration >= 0.72
       ) {
         envelopeVideo.removeEventListener('timeupdate', onTimeUpdate);
+        clearTimeout(openSafetyTimer);
         triggerLightReveal();
       }
     };
 
     envelopeVideo.addEventListener('timeupdate', onTimeUpdate);
-    envelopeVideo.addEventListener('ended', triggerLightReveal, { once: true });
+    envelopeVideo.addEventListener(
+      'ended',
+      () => {
+        clearTimeout(openSafetyTimer);
+        triggerLightReveal();
+      },
+      { once: true }
+    );
 
     const playPromise = envelopeVideo.play();
     if (playPromise && typeof playPromise.catch === 'function') {
@@ -173,17 +210,38 @@
   }
 
   /**
-   * Auto-play muted section videos when visible and pause when off-screen.
+   * Look-ahead preload and auto-play muted section videos when visible.
    */
   function initLazyVideos() {
     const videos = document.querySelectorAll('.js-lazy-video');
     if (!videos.length || !('IntersectionObserver' in window)) return;
 
-    const observer = new IntersectionObserver(
+    const preloadObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const video = entry.target;
+          if (!video.dataset.preloaded) {
+            video.dataset.preloaded = '1';
+            video.preload = isDataSaver ? 'metadata' : 'auto';
+            video.load();
+          }
+          preloadObserver.unobserve(video);
+        });
+      },
+      { rootMargin: '600px 0px' }
+    );
+
+    const playObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           const video = entry.target;
           if (entry.isIntersecting) {
+            if (!video.dataset.preloaded) {
+              video.dataset.preloaded = '1';
+              video.preload = 'auto';
+              video.load();
+            }
             video.muted = true;
             video.play().catch(() => {});
           } else {
@@ -191,10 +249,13 @@
           }
         });
       },
-      { threshold: 0.35 }
+      { threshold: 0.25 }
     );
 
-    videos.forEach((video) => observer.observe(video));
+    videos.forEach((video) => {
+      preloadObserver.observe(video);
+      playObserver.observe(video);
+    });
   }
 
   /**
